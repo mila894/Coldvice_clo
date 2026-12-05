@@ -108,7 +108,14 @@ export class FileStore implements Store {
   private async products(): Promise<Product[]> {
     const list = await readJson<Product[]>('products', []);
     if (list.length === 0) {
-      await writeJson('products', SEED_PRODUCTS);
+      // On read-only serverless filesystems (e.g. Netlify) persisting the
+      // seed data fails — serve the seed range from memory instead so the
+      // storefront still renders without a database.
+      try {
+        await writeJson('products', SEED_PRODUCTS);
+      } catch {
+        // Read-only filesystem: keep serving the seed products in memory.
+      }
       return SEED_PRODUCTS;
     }
     return list;
