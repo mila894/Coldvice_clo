@@ -144,9 +144,9 @@ export default async function AdminSettings() {
           <br />
           Mode: {settings.prelaunch ? 'Pre-launch (checkout paused)' : 'Live (checkout open)'}
           <br />
-          Contact email on the site: concierge@coldvice.com — note: this mailbox
-          does not exist yet (a test email bounced on 2 Dec 2026). Create the
-          mailbox before customers use it.
+          Contact email on the site: inqkofficial@gmail.com — the brand&apos;s
+          official inbox. The old concierge@coldvice.com mailbox bounced, so
+          it is no longer shown to customers.
         </p>
       </div>
 

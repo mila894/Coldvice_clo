@@ -75,7 +75,7 @@ export default async function RootLayout({
               <p style={{ marginTop: 14 }}>
                 Territory: United Kingdom
                 <br />
-                <a href="mailto:concierge@coldvice.com">concierge@coldvice.com</a>
+                <a href="mailto:inqkofficial@gmail.com">inqkofficial@gmail.com</a>
               </p>
             </div>
             <div>
@@ -89,7 +89,7 @@ export default async function RootLayout({
               <h4>CLIENT CARE</h4>
               <Link href="/#philosophy">Fit &amp; Sizing Guide</Link>
               <Link href="/#philosophy">Shipping &amp; Returns</Link>
-              <a href="mailto:concierge@coldvice.com">Contact Concierge</a>
+              <a href="mailto:inqkofficial@gmail.com">Email Us</a>
             </div>
             <div>
               <h4>CHANNELS</h4>
