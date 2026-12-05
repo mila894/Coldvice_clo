@@ -98,10 +98,12 @@ export default async function ProductPage({ params }: PageProps) {
             {status === 'Dropping Soon' && <span className="badge soon">DROPPING SOON</span>}
           </div>
           <p className="desc">{product.description}</p>
-          <div className="price-big">
-            {product.compareAt ? <s>{formatPrice(product.compareAt)}</s> : null}
-            {formatPrice(product.price)}
-          </div>
+          {status !== 'Dropping Soon' && product.price > 0 ? (
+            <div className="price-big">
+              {product.compareAt ? <s>{formatPrice(product.compareAt)}</s> : null}
+              {formatPrice(product.price)}
+            </div>
+          ) : null}
           <p className="stockline">
             {status === 'Dropping Soon'
               ? 'Dropping soon — join the registry to be notified.'

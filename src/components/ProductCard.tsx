@@ -47,10 +47,12 @@ export default function ProductCard({ product, lowStockThreshold, prelaunch }: P
           <Link href={`/products/${product.slug}`}>{product.name.toUpperCase()}</Link>
         </h3>
         <p className="spec">{product.description}</p>
-        <div className="price">
-          {product.compareAt ? <s>{formatPrice(product.compareAt)}</s> : null}
-          {formatPrice(product.price)}
-        </div>
+        {status !== 'Dropping Soon' && product.price > 0 ? (
+          <div className="price">
+            {product.compareAt ? <s>{formatPrice(product.compareAt)}</s> : null}
+            {formatPrice(product.price)}
+          </div>
+        ) : null}
         <Link
           className="add"
           href={`/products/${product.slug}`}
