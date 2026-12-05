@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
-import { promises as fs } from 'fs';
-import path from 'path';
 import { getAdminSession } from '@/lib/auth';
+import { saveUpload } from '@/lib/uploads';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,9 +9,10 @@ const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 /**
  * POST /api/upload — admin-only image upload (product photography).
- * Multipart form with a `file` field. Saves under /public/uploads.
- * NOTE: on Vercel the filesystem is ephemeral — production image storage
- * should move to Vercel Blob (free tier, not provisioned yet; see README).
+ * Multipart form with a `file` field.
+ * Stored in the Postgres database when one is configured: production on
+ * Netlify has a read-only filesystem, so saving to public/uploads on disk
+ * fails with EROFS. Local dev without a database saves under /public/uploads.
  */
 export async function POST(request: Request) {
   const session = await getAdminSession();
@@ -39,10 +39,8 @@ export async function POST(request: Request) {
     }
     const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
     const name = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.${ext}`;
-    const dir = path.join(process.cwd(), 'public', 'uploads');
-    await fs.mkdir(dir, { recursive: true });
     const buffer = Buffer.from(await file.arrayBuffer());
-    await fs.writeFile(path.join(dir, name), buffer);
+    await saveUpload(name, file.type, buffer);
     return NextResponse.json({ ok: true, url: `/uploads/${name}` });
   } catch (error) {
     return NextResponse.json(

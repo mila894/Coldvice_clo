@@ -127,6 +127,10 @@ async function ensureSchema(): Promise<void> {
       await sql`CREATE TABLE IF NOT EXISTS settings (
         key TEXT PRIMARY KEY, value JSONB NOT NULL, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       )`;
+      await sql`CREATE TABLE IF NOT EXISTS uploads (
+        name TEXT PRIMARY KEY, mime TEXT NOT NULL, data TEXT NOT NULL,
+        size INTEGER NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`;
       // Seed the three real products on a fresh database.
       const { rows } = await sql`SELECT COUNT(*)::int AS count FROM products`;
       if (rows[0].count === 0) {
