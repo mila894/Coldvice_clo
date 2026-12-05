@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { getStore, storeBackend } from '@/lib/db';
+import { getStore } from '@/lib/db';
 import CartCount from '@/components/CartCount';
 import SignupPopup from '@/components/SignupPopup';
 import './globals.css';
@@ -25,7 +25,6 @@ export default async function RootLayout({
 }) {
   const store = await getStore();
   const settings = await store.getSettings();
-  const backend = storeBackend();
 
   return (
     <html lang="en" className="dark">
@@ -113,11 +112,6 @@ export default async function RootLayout({
           <p className="note">
             COLDVICE IS CURRENTLY OPERATING IN PRE-LAUNCH MODE. COMMERCIAL CHECKOUT
             IS PAUSED WHILE THE FIRST DROP IS PREPARED.
-          </p>
-        )}
-        {backend === 'file' && (
-          <p className="note" style={{ color: 'var(--amber)' }}>
-            DEV MODE — LOCAL FILE DATABASE (SET POSTGRES_URL FOR PRODUCTION)
           </p>
         )}
         <SignupPopup popup={settings.popup} />
