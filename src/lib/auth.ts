@@ -26,11 +26,26 @@ function getSecret(): string {
   return secret;
 }
 
+/**
+ * The stored admin password hash. Hosts that expand `$VAR` references in
+ * environment values can corrupt a raw bcrypt hash (`$2b$12$...`), so the
+ * hash may also be stored base64-encoded with a `b64:` prefix, which
+ * contains no dollar signs. Backslash-escaped dollar signs are unescaped.
+ */
+function getAdminPasswordHash(): string | null {
+  const raw = process.env.ADMIN_PASSWORD_HASH?.trim();
+  if (!raw) return null;
+  if (raw.startsWith('b64:')) {
+    return Buffer.from(raw.slice(4), 'base64').toString('utf8');
+  }
+  return raw.replace(/\\\$/g, '$');
+}
+
 /** True when admin login is configured (all three env vars present). */
 export function isAdminConfigured(): boolean {
   return Boolean(
     process.env.ADMIN_EMAIL &&
-      process.env.ADMIN_PASSWORD_HASH &&
+      getAdminPasswordHash() &&
       process.env.ADMIN_SESSION_SECRET &&
       process.env.ADMIN_SESSION_SECRET.length >= 32,
   );
@@ -46,7 +61,7 @@ export async function verifyAdminCredentials(
   password: string,
 ): Promise<boolean> {
   const adminEmail = process.env.ADMIN_EMAIL;
-  const adminHash = process.env.ADMIN_PASSWORD_HASH;
+  const adminHash = getAdminPasswordHash();
   if (!adminEmail || !adminHash) return false;
   if (email.trim().toLowerCase() !== adminEmail.trim().toLowerCase()) return false;
   return bcrypt.compare(password, adminHash);
