@@ -45,6 +45,13 @@ export default async function AdminProducts({ searchParams }: PageProps) {
         <div className="panel">
           <ProductForm product={product} />
         </div>
+        <div className="panel">
+          <h2>Delete this item</h2>
+          <p style={{ color: 'var(--mut)', marginBottom: 14 }}>
+            This removes the product from the store completely and cannot be undone.
+          </p>
+          <DeleteProductButton id={product.id} name={product.name} />
+        </div>
       </div>
     );
   }

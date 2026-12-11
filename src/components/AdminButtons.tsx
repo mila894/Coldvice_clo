@@ -1,10 +1,12 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { deleteProductAction, deleteUploadAction, setStatusAction } from '@/lib/actions';
 import type { ProductStatus } from '@/lib/types';
 
 export function DeleteProductButton({ id, name }: { id: string; name: string }) {
+  const router = useRouter();
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   return (
@@ -17,8 +19,12 @@ export function DeleteProductButton({ id, name }: { id: string; name: string }) 
           if (!window.confirm(`Delete "${name}"? This cannot be undone.`)) return;
           setBusy(true);
           const res = await deleteProductAction(id);
-          if (!res.ok) setMessage(res.error ?? 'Delete failed.');
-          setBusy(false);
+          if (!res.ok) {
+            setMessage(res.error ?? 'Delete failed.');
+            setBusy(false);
+            return;
+          }
+          router.refresh();
         }}
       >
         DELETE

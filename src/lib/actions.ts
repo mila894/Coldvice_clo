@@ -173,7 +173,10 @@ export async function deleteProductAction(id: string): Promise<ActionResult> {
     await requireAdmin();
     const store = await getStore();
     await store.deleteProduct(id);
+    revalidatePath('/admin');
     revalidatePath('/admin/products');
+    revalidatePath('/admin/inventory');
+    revalidatePath('/admin/publishing');
     revalidatePath('/');
     return { ok: true };
   } catch (error) {

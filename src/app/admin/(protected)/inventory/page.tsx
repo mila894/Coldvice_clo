@@ -1,6 +1,8 @@
+import Link from 'next/link';
 import { getStore } from '@/lib/db';
 import { formatPrice, totalStock } from '@/lib/types';
 import ActionForm from '@/components/ActionForm';
+import { DeleteProductButton } from '@/components/AdminButtons';
 import { adjustStockAction } from '@/lib/actions';
 
 export const dynamic = 'force-dynamic';
@@ -19,7 +21,8 @@ export default async function AdminInventory() {
       <p className="sub">
         Add or remove stock per size. Stock can never go below zero, and every
         change is recorded below. When total stock hits zero, the product shows
-        OUT OF STOCK on the storefront automatically.
+        OUT OF STOCK on the storefront automatically. Use DELETE in the stock
+        table to remove an item completely.
       </p>
 
       <div className="panel">
@@ -76,6 +79,7 @@ export default async function AdminInventory() {
                 <th>XL</th>
                 <th>TOTAL</th>
                 <th>STATUS</th>
+                <th>ACTIONS</th>
               </tr>
             </thead>
             <tbody>
@@ -98,6 +102,12 @@ export default async function AdminInventory() {
                         : total <= settings.lowStockThreshold
                           ? 'LOW STOCK'
                           : 'IN STOCK'}
+                    </td>
+                    <td>
+                      <Link className="btn ghost small" href={`/admin/products?edit=${p.id}`}>
+                        EDIT
+                      </Link>{' '}
+                      <DeleteProductButton id={p.id} name={p.name} />
                     </td>
                   </tr>
                 );
