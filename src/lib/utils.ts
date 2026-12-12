@@ -51,3 +51,8 @@ export function nextOrderNumber(existing: string[]): string {
 export function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
+
+/** Current time in ms. Kept out of components so render stays pure. */
+export function nowMs(): number {
+  return Date.now();
+}

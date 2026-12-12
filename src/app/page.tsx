@@ -28,17 +28,17 @@ export default async function Home() {
     <main>
       <div className="hero">
         <div>
-          <div className="kicker">
+          <div className="kicker rise rise-1">
             {settings.prelaunch
               ? 'COLDVICE ATELIER // PRE-LAUNCH REGISTRY'
               : 'COLDVICE ATELIER // DROP 004 — LIVE NOW'}
           </div>
-          <h1>
+          <h1 className="rise rise-2">
             STAY COLD.
             <br />
             <em>STAND APART.</em>
           </h1>
-          <p className="lede">
+          <p className="lede rise rise-3">
             Premium UK contemporary streetwear and dark luxury menswear.
             Architectural silhouettes, heavy-gauge fabrics, and uncompromising
             minimalist cuts.{' '}
@@ -47,7 +47,7 @@ export default async function Home() {
               something greater.
             </b>
           </p>
-          <div className="cta-row">
+          <div className="cta-row rise rise-4">
             <Link className="btn" href="#vault">
               SHOP COLLECTION
             </Link>
@@ -64,7 +64,7 @@ export default async function Home() {
               : 'DROP 004 IS LIVE · CHECKOUT OPEN'}
           </p>
         </div>
-        <div className="hero-panel">
+        <div className="hero-panel rise rise-3">
           <div className="big">
             COLD<span>VICE</span>
           </div>
@@ -75,14 +75,14 @@ export default async function Home() {
 
       <div className="marquee">
         <span>
-          COLDVICE CONTEMPORARY UK &nbsp;·&nbsp; COLD IS THE CODE &nbsp;·&nbsp; STAY
+          COLDVICE — EST. 2026 &nbsp;·&nbsp; COLD IS THE CODE &nbsp;·&nbsp; STAY
           COLD. STAND APART. &nbsp;·&nbsp; ARCHITECTURAL HEAVYWEIGHT JERSEY
           &nbsp;·&nbsp;{' '}
           <b>
             PROMO CODE: {settings.promoCode} (-{settings.promoDiscount}%)
           </b>{' '}
           &nbsp;·&nbsp; COMPLIMENTARY UK EXPRESS SHIPPING OVER £
-          {settings.freeShippingThreshold} &nbsp;·&nbsp; COLDVICE CONTEMPORARY UK
+          {settings.freeShippingThreshold} &nbsp;·&nbsp; COLDVICE — EST. 2026
           &nbsp;·&nbsp; COLD IS THE CODE &nbsp;·&nbsp; STAY COLD. STAND APART.
           &nbsp;·&nbsp; ARCHITECTURAL HEAVYWEIGHT JERSEY &nbsp;·&nbsp;{' '}
           <b>
@@ -113,12 +113,13 @@ export default async function Home() {
           </div>
         ) : (
           <div className="grid">
-            {visible.map((product) => (
+            {visible.map((product, i) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 lowStockThreshold={settings.lowStockThreshold}
                 prelaunch={settings.prelaunch}
+                eager={i < 3}
               />
             ))}
           </div>

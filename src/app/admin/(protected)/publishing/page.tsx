@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { nowMs } from '@/lib/utils';
 import { getStore } from '@/lib/db';
 import { effectiveStatus, formatPrice } from '@/lib/types';
 import { StatusButton } from '@/components/AdminButtons';
@@ -11,7 +12,7 @@ export default async function AdminPublishing() {
   const store = await getStore();
   const settings = await store.getSettings();
   const products = await store.listProducts();
-  const now = Date.now();
+  const now = nowMs();
 
   const drafts = products.filter((p) => p.status === 'Draft');
   const scheduled = products.filter(

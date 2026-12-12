@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
+import { JetBrains_Mono, Space_Grotesk, Syne } from 'next/font/google';
 import Link from 'next/link';
 import { getStore } from '@/lib/db';
 import CartCount from '@/components/CartCount';
 import SignupPopup from '@/components/SignupPopup';
 import './globals.css';
+
+// Self-hosted at build time by next/font: no external font requests,
+// font-display swap, and no layout shift while fonts load.
+const syne = Syne({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-syne', display: 'swap' });
+const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-grotesk', display: 'swap' });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'COLDVICE — Stay Cold. Stand Apart. | Premium UK Contemporary Streetwear',
@@ -27,15 +34,7 @@ export default async function RootLayout({
   const settings = await store.getSettings();
 
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800;900&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`dark ${syne.variable} ${grotesk.variable} ${mono.variable}`}>
       <body>
         <div className="topbar">
           {settings.prelaunch
@@ -49,10 +48,10 @@ export default async function RootLayout({
               COLD<span>VICE</span>
             </Link>
             <nav className="navlinks">
-              <Link href="/#vault">SHOP</Link>
+              <Link href="/shop">SHOP</Link>
               <Link href="/#looks">EDITORIAL</Link>
-              <Link href="/#philosophy">ABOUT</Link>
-              <Link href="#contact">CONTACT</Link>
+              <Link href="/about">ABOUT</Link>
+              <Link href="/contact">CONTACT</Link>
             </nav>
             <CartCount />
           </div>
@@ -79,15 +78,15 @@ export default async function RootLayout({
             </div>
             <div>
               <h4>COLLECTIONS</h4>
-              <Link href="/#vault">All Garments</Link>
-              <Link href="/#vault">T-Shirts</Link>
-              <Link href="/#vault">Hoodies</Link>
-              <Link href="/#vault">Outerwear</Link>
+              <Link href="/shop">All Garments</Link>
+              <Link href="/shop">T-Shirts</Link>
+              <Link href="/shop">Hoodies</Link>
+              <Link href="/shop">Outerwear</Link>
             </div>
             <div>
               <h4>CLIENT CARE</h4>
-              <Link href="/#philosophy">Fit &amp; Sizing Guide</Link>
-              <Link href="/#philosophy">Shipping &amp; Returns</Link>
+              <Link href="/about">Fit &amp; Sizing Guide</Link>
+              <Link href="/contact">Shipping &amp; Returns</Link>
               <a href="mailto:inqkofficial@gmail.com">Email Us</a>
             </div>
             <div>
