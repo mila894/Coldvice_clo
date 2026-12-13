@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { nowMs } from '@/lib/utils';
 import { getStore, storeBackend } from '@/lib/db';
 import { effectiveStatus, formatPrice, totalStock } from '@/lib/types';
 
@@ -13,7 +14,7 @@ export default async function AdminDashboard() {
     store.getSettings(),
   ]);
   const backend = storeBackend();
-  const now = Date.now();
+  const now = nowMs();
 
   const published = products.filter(
     (p) => effectiveStatus(p, settings.lowStockThreshold) !== 'Draft' && p.status !== 'Archived',

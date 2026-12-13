@@ -14,14 +14,35 @@ export interface CartItem {
 
 const KEY = 'cv_cart';
 
+const EMPTY_CART: CartItem[] = [];
+let cachedRaw: string | null = null;
+let cachedCart: CartItem[] = EMPTY_CART;
+
 export function getCart(): CartItem[] {
-  if (typeof window === 'undefined') return [];
+  if (typeof window === 'undefined') return EMPTY_CART;
   try {
     const raw = window.localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as CartItem[]) : [];
+    if (raw === cachedRaw) return cachedCart;
+    cachedRaw = raw;
+    cachedCart = raw ? (JSON.parse(raw) as CartItem[]) : EMPTY_CART;
+    return cachedCart;
   } catch {
-    return [];
+    return EMPTY_CART;
   }
+}
+
+/** Subscribe to cart changes (for useSyncExternalStore). */
+export function subscribeCart(onChange: () => void): () => void {
+  window.addEventListener('cv-cart-updated', onChange);
+  window.addEventListener('storage', onChange);
+  return () => {
+    window.removeEventListener('cv-cart-updated', onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
+
+export function getServerCart(): CartItem[] {
+  return EMPTY_CART;
 }
 
 function saveCart(items: CartItem[]): void {
