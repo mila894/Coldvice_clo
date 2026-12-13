@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { clearCart, getCart, removeCartItem, type CartItem } from '@/lib/cart';
+import { clearCart, getCart, getServerCart, removeCartItem, subscribeCart } from '@/lib/cart';
 import { formatPrice } from '@/lib/types';
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
  * still work so everything can be tested end to end.
  */
 export default function CheckoutClient({ prelaunch, freeShippingThreshold }: Props) {
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const cart = useSyncExternalStore(subscribeCart, getCart, getServerCart);
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [discountPercent, setDiscountPercent] = useState(0);
@@ -25,13 +25,6 @@ export default function CheckoutClient({ prelaunch, freeShippingThreshold }: Pro
   const [busy, setBusy] = useState(false);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    setCart(getCart());
-    const update = () => setCart(getCart());
-    window.addEventListener('cv-cart-updated', update);
-    return () => window.removeEventListener('cv-cart-updated', update);
-  }, []);
 
   const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
   const discountAmount = (subtotal * discountPercent) / 100;
