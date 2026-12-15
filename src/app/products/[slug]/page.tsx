@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import { getStore } from '@/lib/db';
 import { effectiveStatus, isVisibleOnStorefront } from '@/lib/types';
 import ProductGallery from '@/components/ProductGallery';
+import ProductOptions from '@/components/ProductOptions';
 import { fullframeImages } from '@/lib/fullframe';
 
 export const dynamic = 'force-dynamic';
@@ -65,7 +66,14 @@ export default async function ProductPage({ params }: PageProps) {
     },
   };
 
-  const colours = /white/i.test(product.name) ? ['White'] : /blue/i.test(product.name) ? ['Blue'] : ['Black'];
+  const isTee = /tee|t-shirt/i.test(`${product.category} ${product.name}`);
+  const isDenim = /denim|jeans/i.test(`${product.category} ${product.name}`);
+  const colours = isTee
+    ? (/white/i.test(product.name) ? ['White', 'Black'] : ['Black', 'White'])
+    : isDenim
+      ? (/black/i.test(product.name) ? ['Black', 'Blue'] : ['Blue', 'Black'])
+      : ['Black'];
+  const sizes = product.sizes.length ? product.sizes.map((x) => x.size) : ['XS', 'S', 'M', 'L', 'XL'];
   return (
     <main className="pdp-wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -80,9 +88,7 @@ export default async function ProductPage({ params }: PageProps) {
           <div className="tagrow"><span className="tag">{product.category.toUpperCase()}</span><span className="badge soon">DROPPING SOON</span></div>
           <p className="desc">{product.description}</p>
           <p className="pdp-status">DROPPING SOON</p>
-          <div className="selector"><span>COLOUR</span><div>{colours.map((c) => <button key={c} type="button" disabled aria-disabled="true">{c}</button>)}</div></div>
-          <div className="selector"><span>SIZE</span><div>{(product.sizes.length ? product.sizes.map((x) => x.size) : ['S','M','L','XL']).map((size) => <button key={size} type="button" disabled aria-disabled="true">{size}</button>)}</div></div>
-          <Link className="add pdp-notify" href="/#collection">NOTIFY ME</Link>
+          <ProductOptions productName={product.name} colours={colours} sizes={sizes} />
           <p className="stockline">Dropping soon — checkout paused. Join the registry to be notified first.</p>
         </div>
       </div>
