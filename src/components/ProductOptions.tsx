@@ -6,12 +6,14 @@ interface Props {
   productName: string;
   colours: string[];
   sizes: string[];
+  /** Controlled colour (owned by ProductInteractive so the gallery swaps). */
+  colour: string;
+  onColourChange: (colour: string) => void;
 }
 
 /** Dropping Soon options: tappable colour/size, Notify Me opens the registry
  *  email signup carrying the chosen colour/size. No price, no checkout. */
-export default function ProductOptions({ productName, colours, sizes }: Props) {
-  const [colour, setColour] = useState(colours[0]);
+export default function ProductOptions({ productName, colours, sizes, colour, onColourChange }: Props) {
   const [size, setSize] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const [email, setEmail] = useState('');
@@ -81,7 +83,7 @@ export default function ProductOptions({ productName, colours, sizes }: Props) {
               role="radio"
               aria-checked={colour === c}
               className={colour === c ? 'on' : ''}
-              onClick={() => setColour(c)}
+              onClick={() => onColourChange(c)}
             >
               {c}
             </button>
