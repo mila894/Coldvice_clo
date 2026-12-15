@@ -10,11 +10,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const OUTFITS = [
-  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Set', img: '/underground/hero-skeleton', contain: false },
-  { id: 'spider', label: 'SPIDER', name: 'Spider Set', img: '/underground/hero-spider', contain: false },
-  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/underground/hero-wing', contain: false },
-  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/uploads/wave-jacket-blue-cream.webp', contain: true },
-  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/uploads/silent-void-black-back.webp', contain: true },
+  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Set', img: '/fullframe/skeleton-jacket-back', contain: false },
+  { id: 'spider', label: 'SPIDER', name: 'Spider Set', img: '/fullframe/spider-tee-back', contain: false },
+  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/fullframe/wing-jacket-back', contain: false },
+  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/fullframe/wave-blue-back', contain: false },
+  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/fullframe/silent-void-tee-back', contain: false },
 ];
 
 export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {

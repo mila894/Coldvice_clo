@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/types';
 import { effectiveStatus, formatPrice, totalStock } from '@/lib/types';
+import { fullframeImages } from '@/lib/fullframe';
 
 interface Props {
   product: Product;
@@ -15,8 +16,9 @@ interface Props {
 export default function ProductCard({ product, lowStockThreshold, prelaunch, eager = false }: Props) {
   const status = effectiveStatus(product, lowStockThreshold);
   const stock = totalStock(product);
-  const image = product.images[0];
-  const hoverImage = product.images[1];
+  const ff = fullframeImages(product.slug, product.name);
+  const image = ff?.[0] ?? product.images[0];
+  const hoverImage = ff?.[1] ?? product.images[1];
   const badge =
     status === 'Out of Stock' ? (
       <span className="badge oos">OUT OF STOCK</span>

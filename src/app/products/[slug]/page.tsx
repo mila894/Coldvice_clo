@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import { getStore } from '@/lib/db';
 import { effectiveStatus, isVisibleOnStorefront } from '@/lib/types';
 import ProductGallery from '@/components/ProductGallery';
+import { fullframeImages } from '@/lib/fullframe';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,10 +70,10 @@ export default async function ProductPage({ params }: PageProps) {
     <main className="pdp-wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span>/</span><Link href="/shop">Drop 1</Link><span>/</span><span aria-current="page">{product.name}</span>
+        <Link href="/">Home</Link><span>/</span><Link href="/shop">Drop 1</Link><span>/</span><Link href={`/shop?category=${encodeURIComponent(product.category)}`}>{product.category}</Link><span>/</span><span aria-current="page">{product.name}</span>
       </nav>
       <div className="pdp">
-        <ProductGallery images={product.images} name={product.name} />
+        <ProductGallery images={fullframeImages(product.slug, product.name) ?? product.images} name={product.name} />
         <div className="pdp-info">
           <div className="kicker">COLDVICE — EST. 2026 · UNITED KINGDOM</div>
           <h1>{product.name.toUpperCase()}</h1>
