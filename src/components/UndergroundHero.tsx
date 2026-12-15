@@ -10,10 +10,11 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const OUTFITS = [
-  { id: 'rhinestone', label: 'RHINESTONE EYE', name: 'Rhinestone Eye Set', img: '/underground/hero-rhinestone-eye' },
-  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Set', img: '/underground/hero-skeleton' },
-  { id: 'spider', label: 'SPIDER', name: 'Spider Set', img: '/underground/hero-spider' },
-  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/underground/hero-wing' },
+  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Set', img: '/fullframe/skeleton-jacket-back', contain: false },
+  { id: 'spider', label: 'SPIDER', name: 'Spider Set', img: '/fullframe/spider-tee-back', contain: false },
+  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/fullframe/wing-jacket-back', contain: false },
+  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/fullframe/wave-blue-back', contain: false },
+  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/fullframe/silent-void-tee-back', contain: false },
 ];
 
 export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
@@ -123,7 +124,7 @@ export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
 
       <div className="ug-hero-inner">
         <div className="ug-hero-copy">
-          <div className="kicker rise rise-1">COLDVICE — EST. 2026 · GLASGOW</div>
+          <div className="kicker rise rise-1">COLDVICE — EST. 2026 · UNITED KINGDOM</div>
           <div className="ug-logo-reveal rise rise-1" aria-hidden="true">COLDVICE</div>
           <h1 className="rise rise-2">THE<br />UNDERGROUND.</h1>
           <p className="lede rise rise-3">BUILT DIFFERENT. MADE TO STAND APART.</p>
@@ -143,7 +144,7 @@ export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
               key={o.id}
               src={o.img}
               alt={`Faceless model wearing the COLDVICE ${o.name} in an underground tunnel`}
-              className={i === active ? 'on' : ''}
+              className={`${i === active ? 'on' : ''}${o.contain ? ' contain' : ''}`}
               loading={i === 0 ? 'eager' : 'lazy'}
             />
           ))}
@@ -161,7 +162,7 @@ export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
             <button
               key={o.id}
               type="button"
-              className={i === active ? 'on' : ''}
+              className={`${i === active ? 'on' : ''}${o.contain ? ' contain' : ''}`}
               aria-pressed={i === active}
               onClick={() => { setActive(i); setChosen(true); }}
             >

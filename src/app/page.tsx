@@ -105,10 +105,10 @@ export default async function Home() {
       </section>
 
       <section id="story">
-        <div className="kicker">BRAND STORY // EST. 2026 — GLASGOW</div>
+        <div className="kicker">BRAND STORY // EST. 2026 — UNITED KINGDOM</div>
         <h2 className="ug-big" style={{ marginTop: 18 }}>COLDNESS IS<br /><em>A STATE OF MIND.</em></h2>
         <p style={{ color: 'var(--mut)', marginTop: 18, maxWidth: '70ch', lineHeight: 1.7 }}>
-          Founded in Glasgow in 2026, COLDVICE is a study in reduction:
+          Founded in the United Kingdom in 2026, COLDVICE is a study in reduction:
           precise cuts, technical weight, and a silhouette that holds its
           own. Beauty can survive destruction — a fallen masterpiece can
           become something greater.
