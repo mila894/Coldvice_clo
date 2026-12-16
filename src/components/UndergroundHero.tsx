@@ -12,11 +12,11 @@ import Link from 'next/link';
 // NOW WEARING: Milan's locked model (exact face, spiky hair, goatee —
 // never changed, no balaclava) wearing each outfit, 16 Dec 2026.
 const OUTFITS = [
-  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/model/hero-wing', contain: false },
-  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Jacket', img: '/model/hero-skeleton', contain: false },
-  { id: 'spider', label: 'SPIDER', name: 'Spider Tee', img: '/model/hero-spider', contain: false },
-  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/model/hero-wave', contain: false },
-  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/model/hero-silent', contain: false },
+  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/sixslide/wing-04', contain: false },
+  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Jacket', img: '/sixslide/skeleton-jacket-04', contain: false },
+  { id: 'spider', label: 'SPIDER', name: 'Spider Tee', img: '/sixslide/spider-tee-04', contain: false },
+  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/sixslide/wave-04', contain: false },
+  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/sixslide/silent-04', contain: false },
 ];
 
 export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {

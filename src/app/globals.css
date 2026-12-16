@@ -368,3 +368,12 @@ table.admin-table tr:hover td { background: rgba(255,255,255,.02); }
 .cat-tabs{position:sticky;top:104px;z-index:40;background:rgba(6,6,8,.94);padding:10px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .cat-tabs::-webkit-scrollbar{display:none}
 .cat-tabs a{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--txt);min-height:44px;display:flex;align-items:center}
+
+/* Hero full model visible (Milan): 4:5 studio model-front, no crop */
+.ug-model{aspect-ratio:4/5;max-height:none}
+.ug-model img{object-fit:contain;object-position:center;background:#0a0a0c;transform:none}
+.ug-model img.on{transform:none}
+.ug-picker-btns{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.ug-picker-btns::-webkit-scrollbar{display:none}
+.ug-picker-btns button{flex:0 0 auto;min-height:44px;padding:12px 18px}
+@media(max-width:900px){.ug-hero-inner{padding-top:28px;gap:24px}.ug-model{width:100%;max-height:none}}
