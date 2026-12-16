@@ -383,3 +383,17 @@ table.admin-table tr:hover td { background: rgba(255,255,255,.02); }
 .grey-slide{flex:0 0 min(82vw,420px);scroll-snap-align:start;margin:0}
 .grey-slide img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line)}
 .grey-slide figcaption{padding:10px 2px;font-size:12px;letter-spacing:.18em;color:var(--mut)}
+
+/* Mobile black-overflow fix (Milan screenshot 16 Dec): thumbs row forced
+   grid column wider than phone. Allow shrink, no 100vw gallery. */
+html,body{overflow-x:clip;max-width:100%}
+.pdp{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.pdp>*{min-width:0}
+.pdp-gallery-wrap,.pdp-info{min-width:0;max-width:100%}
+.pdp-thumbs{max-width:100%}
+.pdp-info h1{overflow-wrap:break-word}
+@media(max-width:860px){
+  .pdp{grid-template-columns:minmax(0,1fr)}
+  .pdp-gallery{width:calc(100% + 40px);margin-left:-20px}
+  .pdp-info h1{font-size:clamp(30px,9vw,44px);line-height:1.05}
+}
