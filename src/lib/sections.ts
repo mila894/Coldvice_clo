@@ -47,11 +47,17 @@ export function sectionsFor(
   if (isHoodie) out.push('Hoodies');
   if (isDenimJacket && !isPants) out.push('Denims');
   if (isPants) out.push('Pants');
-  // The six new hoodies carry rhinestone detail (Milan, 15–16 Dec 2026).
-  // This is separate from the removed rhinestone eye set, which stays
-  // unpublished and never appears here.
-  if (isHoodie || desc.includes('rhinestone')) out.push('Rhinestone');
-  if (desc.includes('embroid')) out.push('Embroidery');
+  // Rhinestone hoodies only: Eye Cropped, Eternal Eye, Spider Zip and
+  // Emotion Recoded (Milan, 16 Dec 2026). Thorn and Tribal Zip are
+  // embroidery only — never Rhinestone. Separate from the removed
+  // rhinestone eye set, which stays unpublished.
+  const isRhinestone =
+    /eye-cropped|eternal-eye|spider.*zip|emotion-recoded/.test(slug) ||
+    (desc.includes('rhinestone') && !/thorn|tribal/.test(slug));
+  if (isRhinestone) out.push('Rhinestone');
+  if (desc.includes('embroid') || /thorn|tribal/.test(slug)) {
+    out.push('Embroidery');
+  }
   if (isTee) out.push('Tees');
 
   return out;

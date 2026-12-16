@@ -56,7 +56,11 @@ export default async function ShopPage({
               className={t === active ? 'on' : ''}
               aria-current={t === active ? 'page' : undefined}
             >
-              {t.toUpperCase()}
+              {t.toUpperCase()} (
+              {t === 'All'
+                ? visible.length
+                : visible.filter((p) => inSection(p, t as Section)).length}
+              )
             </Link>
           ))}
         </nav>

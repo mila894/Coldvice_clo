@@ -55,6 +55,18 @@ export default async function RootLayout({
             </nav>
             <CartCount />
           </div>
+          {/* Section bar: always visible (incl. mobile, where navlinks
+              hide) so Hoodies/Denims/Pants/Rhinestone/Embroidery/Tees
+              are one tap from every page. */}
+          <nav className="sectionbar" aria-label="Outfit sections">
+            <Link href="/shop">ALL</Link>
+            <Link href="/shop?category=Hoodies">HOODIES</Link>
+            <Link href="/shop?category=Denims">DENIMS</Link>
+            <Link href="/shop?category=Pants">PANTS</Link>
+            <Link href="/shop?category=Rhinestone">RHINESTONE</Link>
+            <Link href="/shop?category=Embroidery">EMBROIDERY</Link>
+            <Link href="/shop?category=Tees">TEES</Link>
+          </nav>
         </header>
 
         {children}
