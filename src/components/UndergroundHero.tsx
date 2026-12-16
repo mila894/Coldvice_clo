@@ -9,12 +9,14 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
+// NOW WEARING: Milan's locked model (exact face, spiky hair, goatee —
+// never changed, no balaclava) wearing each outfit, 16 Dec 2026.
 const OUTFITS = [
-  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Set', img: '/fullframe/skeleton-jacket-back', contain: false },
-  { id: 'spider', label: 'SPIDER', name: 'Spider Set', img: '/fullframe/spider-tee-back', contain: false },
-  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/fullframe/wing-jacket-back', contain: false },
-  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/fullframe/wave-blue-back', contain: false },
-  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/fullframe/silent-void-tee-back', contain: false },
+  { id: 'wing', label: 'WING JACKET', name: 'Wing Hooded Jacket', img: '/sixslide/wing-04', contain: false },
+  { id: 'skeleton', label: 'SKELETON DENIM', name: 'Skeleton Denim Jacket', img: '/sixslide/skeleton-jacket-04', contain: false },
+  { id: 'spider', label: 'SPIDER', name: 'Spider Tee', img: '/sixslide/spider-tee-04', contain: false },
+  { id: 'wave', label: 'WAVE JACKET', name: 'Wave Denim Jacket', img: '/sixslide/wave-04', contain: false },
+  { id: 'silent-void', label: 'SILENT VOID', name: 'Silent Void Tee', img: '/sixslide/silent-04', contain: false },
 ];
 
 export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
@@ -143,7 +145,7 @@ export default function UndergroundHero({ prelaunch }: { prelaunch: boolean }) {
             <img
               key={o.id}
               src={o.img}
-              alt={`Faceless model wearing the COLDVICE ${o.name} in an underground tunnel`}
+              alt={`COLDVICE model wearing the ${o.name}`}
               className={`${i === active ? 'on' : ''}${o.contain ? ' contain' : ''}`}
               loading={i === 0 ? 'eager' : 'lazy'}
             />

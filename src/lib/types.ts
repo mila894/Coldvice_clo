@@ -34,6 +34,8 @@ export interface SizeStock {
 export interface ProductImage {
   url: string;
   alt: string;
+  /** Locked carousel slide label: FRONT / BACK / CORE DETAIL / MODEL … */
+  label?: string;
 }
 
 export interface Product {

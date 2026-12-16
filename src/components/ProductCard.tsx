@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { Product } from '@/lib/types';
-import { effectiveStatus, formatPrice, totalStock } from '@/lib/types';
+import { effectiveStatus, totalStock } from '@/lib/types';
 import { fullframeImages } from '@/lib/fullframe';
 
 interface Props {
@@ -71,12 +71,6 @@ export default function ProductCard({ product, lowStockThreshold, prelaunch, eag
           <Link href={`/products/${product.slug}`}>{product.name.toUpperCase()}</Link>
         </h3>
         <p className="spec">{product.description}</p>
-        {status !== 'Dropping Soon' && product.price > 0 ? (
-          <div className="price">
-            {product.compareAt ? <s>{formatPrice(product.compareAt)}</s> : null}
-            {formatPrice(product.price)}
-          </div>
-        ) : null}
         <Link
           className="add"
           href={`/products/${product.slug}`}

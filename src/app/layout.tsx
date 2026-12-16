@@ -13,9 +13,9 @@ const grotesk = Space_Grotesk({ subsets: ['latin'], weight: ['300', '400', '500'
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'COLDVICE — THE UNDERGROUND | Premium Dark Streetwear, EST. 2026',
+  title: 'COLDVICE — THE UNDERGROUND | Premium Streetwear, EST. 2026',
   description:
-    'COLDVICE — THE UNDERGROUND. Premium dark streetwear from Glasgow, EST. 2026. Built different. Made to stand apart. Drop 1 dropping soon.',
+    'COLDVICE — THE UNDERGROUND. Premium streetwear from the United Kingdom, EST. 2026. Built different. Made to stand apart. Drop 1 dropping soon.',
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://coldvice.vercel.app'),
   openGraph: {
     title: 'COLDVICE — Stay Cold. Stand Apart.',
@@ -40,7 +40,7 @@ export default async function RootLayout({
           {settings.prelaunch
             ? 'PRE-LAUNCH REGISTRY // STAY COLD. STAND APART.'
             : 'OPEN NOW // STAY COLD. STAND APART.'}
-          &nbsp;·&nbsp; <b>COMPLIMENTARY UK EXPRESS SHIPPING OVER £{settings.freeShippingThreshold}</b>
+          &nbsp;·&nbsp; <b>UNITED KINGDOM · EST. 2026</b>
         </div>
         <header className="site">
           <div className="nav">
@@ -55,6 +55,18 @@ export default async function RootLayout({
             </nav>
             <CartCount />
           </div>
+          {/* Section bar: always visible (incl. mobile, where navlinks
+              hide) so Hoodies/Denims/Pants/Rhinestone/Embroidery/Tees
+              are one tap from every page. */}
+          <nav className="sectionbar" aria-label="Outfit sections">
+            <Link href="/shop">ALL</Link>
+            <Link href="/shop?category=Hoodies">HOODIES</Link>
+            <Link href="/shop?category=Denims">DENIMS</Link>
+            <Link href="/shop?category=Pants">PANTS</Link>
+            <Link href="/shop?category=Rhinestone">RHINESTONE</Link>
+            <Link href="/shop?category=Embroidery">EMBROIDERY</Link>
+            <Link href="/shop?category=Tees">TEES</Link>
+          </nav>
         </header>
 
         {children}
@@ -79,9 +91,12 @@ export default async function RootLayout({
             <div>
               <h4>COLLECTIONS</h4>
               <Link href="/shop">All Garments</Link>
-              <Link href="/shop">T-Shirts</Link>
-              <Link href="/shop">Hoodies</Link>
-              <Link href="/shop">Outerwear</Link>
+              <Link href="/shop?category=Hoodies">Hoodies</Link>
+              <Link href="/shop?category=Denims">Denims</Link>
+              <Link href="/shop?category=Pants">Pants</Link>
+              <Link href="/shop?category=Rhinestone">Rhinestone</Link>
+              <Link href="/shop?category=Embroidery">Embroidery</Link>
+              <Link href="/shop?category=Tees">Tees</Link>
             </div>
             <div>
               <h4>CLIENT CARE</h4>
