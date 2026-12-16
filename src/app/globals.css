@@ -377,3 +377,9 @@ table.admin-table tr:hover td { background: rgba(255,255,255,.02); }
 .ug-picker-btns::-webkit-scrollbar{display:none}
 .ug-picker-btns button{flex:0 0 auto;min-height:44px;padding:12px 18px}
 @media(max-width:900px){.ug-hero-inner{padding-top:28px;gap:24px}.ug-model{width:100%;max-height:none}}
+.grey-studio{overflow:hidden}
+.grey-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;scrollbar-width:none}
+.grey-track::-webkit-scrollbar{display:none}
+.grey-slide{flex:0 0 min(82vw,420px);scroll-snap-align:start;margin:0}
+.grey-slide img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line)}
+.grey-slide figcaption{padding:10px 2px;font-size:12px;letter-spacing:.18em;color:var(--mut)}

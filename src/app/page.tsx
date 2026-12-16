@@ -9,6 +9,7 @@ import ProductCard from '@/components/ProductCard';
 import { SECTIONS, SECTION_BLURB, inSection } from '@/lib/sections';
 import RegistryForm from '@/components/RegistryForm';
 import UndergroundHero from '@/components/UndergroundHero';
+import GreyStudio from '@/components/GreyStudio';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,6 +46,8 @@ export default async function Home() {
           made for the ones who stand apart.
         </p>
       </section>
+
+      <GreyStudio />
 
       <section id="collection">
         <div className="sec-head">
