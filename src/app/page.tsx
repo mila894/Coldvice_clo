@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getStore } from '@/lib/db';
 import { isVisibleOnStorefront } from '@/lib/types';
 import ProductCard from '@/components/ProductCard';
+import { SECTIONS, SECTION_BLURB, inSection } from '@/lib/sections';
 import RegistryForm from '@/components/RegistryForm';
 import UndergroundHero from '@/components/UndergroundHero';
 
@@ -52,10 +53,9 @@ export default async function Home() {
             <h2 style={{ marginTop: 12 }}>The Collection</h2>
           </div>
           <p>
-            Heavyweight hoodies, technical jackets, premium tees and baggy
-            denim. {settings.prelaunch
-              ? 'Dropping soon — checkout opens at launch. Join the registry and you hear first.'
-              : 'Available now.'}
+            Hoodies, Denims, Pants, Rhinestone, Embroidery and Tees — each
+            section separate. Dropping soon — checkout is paused until
+            launch. Join the registry and you hear first.
           </p>
         </div>
         {visible.length === 0 ? (
@@ -66,39 +66,48 @@ export default async function Home() {
             </p>
           </div>
         ) : (
-          <div className="grid">
-            {visible.map((product, i) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                lowStockThreshold={settings.lowStockThreshold}
-                prelaunch={settings.prelaunch}
-                eager={i < 3}
-              />
-            ))}
-          </div>
+          SECTIONS.map((section) => {
+            const items = visible.filter((product) => inSection(product, section));
+            if (items.length === 0) return null;
+            return (
+              <div key={section} className="home-section">
+                <div className="sec-head">
+                  <div>
+                    <div className="kicker">{section.toUpperCase()} — DROPPING SOON</div>
+                    <h3 className="home-section-title">{section}</h3>
+                  </div>
+                  <p>
+                    {SECTION_BLURB[section]}{' '}
+                    <Link href={`/shop?category=${encodeURIComponent(section)}`}>
+                      View {section} →
+                    </Link>
+                  </p>
+                </div>
+                <div className="grid">
+                  {items.map((product) => (
+                    <ProductCard
+                      key={`${section}-${product.id}`}
+                      product={product}
+                      lowStockThreshold={settings.lowStockThreshold}
+                      prelaunch={settings.prelaunch}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })
         )}
-        <div className="promo">
-          <p>
-            LAUNCH OFFER — TAKE {settings.promoDiscount}% OFF YOUR FIRST ORDER.
-            JOIN THE INNER CIRCLE TO CLAIM YOUR CODE.
-          </p>
-          <code>{settings.promoCode}</code>
-          <p style={{ margin: '12px 0 0', fontSize: 12 }}>
-            Complimentary UK express shipping over £{settings.freeShippingThreshold}.
-          </p>
-        </div>
       </section>
 
       <section id="after-hours" className="ug-campaign">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/underground/campaign" alt="COLDVICE After Hours campaign — faceless model in concrete architecture under silver light" loading="lazy" />
+        <img src="/underground/campaign" alt="COLDVICE After Hours campaign — concrete architecture under silver light" loading="lazy" />
         <div className="ug-campaign-copy">
           <div className="kicker">AFTER HOURS CAMPAIGN</div>
           <h2 className="ug-big">NO ONE ABOVE.</h2>
           <p>
             Concrete, chrome and cold light. The city after midnight is the
-            runway — faceless, fearless, unmistakably COLDVICE.
+            runway — fearless, unmistakably COLDVICE.
           </p>
           <Link className="btn ghost" href="/shop">VIEW THE DROP</Link>
         </div>

@@ -6,9 +6,10 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getStore } from '@/lib/db';
-import { effectiveStatus, isVisibleOnStorefront } from '@/lib/types';
+import { isVisibleOnStorefront } from '@/lib/types';
 import ProductInteractive from '@/components/ProductInteractive';
-import { fullframeColourways } from '@/lib/fullframe';
+import { galleriesForProduct } from '@/lib/fullframe';
+import { sectionsFor } from '@/lib/sections';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,7 +43,6 @@ export default async function ProductPage({ params }: PageProps) {
   if (!product || !isVisibleOnStorefront(product, settings.lowStockThreshold)) {
     notFound();
   }
-  const status = effectiveStatus(product, settings.lowStockThreshold);
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://coldvice.vercel.app';
   const pageUrl = `${base}/products/${product.slug}`;
 
@@ -56,27 +56,23 @@ export default async function ProductPage({ params }: PageProps) {
     offers: {
       '@type': 'Offer',
       url: pageUrl,
-      priceCurrency: 'GBP',
-      price: product.price.toFixed(2),
-      availability:
-        status === 'Out of Stock'
-          ? 'https://schema.org/OutOfStock'
-          : 'https://schema.org/InStock',
+      availability: 'https://schema.org/PreOrder',
     },
   };
 
-  // Colourways with matching gallery imagery: tees Black/White, denim
-  // jackets Blue/Black, jeans blue only, Wing black only. Changing the
-  // colour swaps the whole front/back/detail/tag/model carousel.
-  const colourways = fullframeColourways(product.slug, product.name);
-  const colours = colourways?.colours ?? ['Black'];
-  const galleries = colourways?.galleries ?? { Black: product.images };
+  // Locked carousel front/back/core detail/model front/side/back.
+  // Tees Black/White and denim jackets Blue/Black swap the whole
+  // carousel to that colour's real photos.
+  const { colours, galleries } = galleriesForProduct(
+    product.slug, product.name, product.category, product.images,
+  );
+  const section = sectionsFor(product)[0] ?? product.category;
   const sizes = product.sizes.length ? product.sizes.map((x) => x.size) : ['XS', 'S', 'M', 'L', 'XL'];
   return (
     <main className="pdp-wrap">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav className="breadcrumb" aria-label="Breadcrumb">
-        <Link href="/">Home</Link><span>/</span><Link href="/shop">Drop 1</Link><span>/</span><Link href={`/shop?category=${encodeURIComponent(product.category)}`}>{product.category}</Link><span>/</span><span aria-current="page">{product.name}</span>
+        <Link href="/">Home</Link><span>/</span><Link href="/shop">Drop 1</Link><span>/</span><Link href={`/shop?category=${encodeURIComponent(section)}`}>{section}</Link><span>/</span><span aria-current="page">{product.name}</span>
       </nav>
       <ProductInteractive productName={product.name} colours={colours} sizes={sizes} galleries={galleries}>
         <div className="kicker">COLDVICE — EST. 2026 · UNITED KINGDOM</div>
