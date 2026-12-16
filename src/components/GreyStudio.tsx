@@ -1,11 +1,7 @@
-// Grey studio lookbook — trio, separate models, one outfit 4 poses/sides.
+// Grey studio lookbook — separate single model, one outfit 4 poses/sides.
 // Exact Milan model, ice chain + watch, belt, baggy pants, black Tn trainers.
 // Tees first: premium jackets/hoodies reveal later.
 const SLIDES = [
-  ['trio-seated', 'TRIO — SEATED'],
-  ['trio-standing', 'TRIO — STANDING'],
-  ['trio-back', 'TRIO — BACK'],
-  ['trio-close', 'TRIO — CLOSE'],
   ['separate-black', 'SEPARATE — BLACK TEE'],
   ['separate-white', 'SEPARATE — WHITE TEE'],
   ['separate-crossed', 'SEPARATE — CROSSED ARMS'],
@@ -24,7 +20,7 @@ export default function GreyStudio() {
           <h2 style={{ marginTop: 12 }}>The Lookbook</h2>
         </div>
         <p>
-          Trio, separate and one outfit in four poses — ice chain and watch,
+          Separate single model and one outfit in four poses — ice chain and watch,
           belt, baggy pants, black Tn trainers. Premium streetwear,
           dropping soon. Swipe →
         </p>
