@@ -11,7 +11,7 @@ const LAST_SHOWN_KEY = 'cv_popup_last';
 
 /**
  * COLDVICE signup popup — black-and-silver, minimalist.
- * GET 20% OFF / Join the COLDVICE inner circle.
+ * GET 33% OFF / Join the COLDVICE inner circle.
  * Email signup + consent checkbox; the server issues a unique discount code.
  * Shows once per frequency window (localStorage), or when the owner opens it
  * on purpose (the "cv-open-popup" event, e.g. Notify Me buttons).
@@ -102,13 +102,13 @@ export default function SignupPopup({ popup }: Props) {
   if (!visible) return null;
 
   return (
-    <div className="popup-overlay" role="dialog" aria-modal="true" aria-label="Get 20% off">
+    <div className="popup-overlay" role="dialog" aria-modal="true" aria-label="Get 33% off">
       <div className="popup-box">
         <button type="button" className="popup-close" onClick={close} aria-label="Close">
           ×
         </button>
         <div className="eyebrow">COLDVICE // INNER CIRCLE</div>
-        <h2>GET 20% OFF</h2>
+        <h2>GET 33% OFF</h2>
         <h3>Join the COLDVICE inner circle.</h3>
         <p>
           Get exclusive access to upcoming drops, new releases and special offers.
@@ -117,7 +117,7 @@ export default function SignupPopup({ popup }: Props) {
           <div>
             <div className="popup-code">{code}</div>
             <p style={{ marginTop: 14 }}>
-              Use this code at checkout for 20% off your first order. One use per
+              Use this code at checkout for 33% off your first order. One use per
               customer.
             </p>
             <button type="button" className="btn" onClick={close}>
@@ -147,7 +147,7 @@ export default function SignupPopup({ popup }: Props) {
               </span>
             </label>
             <button type="submit" className="btn" disabled={busy}>
-              {busy ? 'CLAIMING…' : 'CLAIM MY 20% DISCOUNT'}
+              {busy ? 'CLAIMING…' : 'CLAIM MY 33% DISCOUNT'}
             </button>
             {message && (
               <div className={`popup-msg${isError ? ' err' : ''}`}>{message}</div>
