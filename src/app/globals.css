@@ -397,3 +397,21 @@ html,body{overflow-x:clip;max-width:100%}
   .pdp-gallery{width:calc(100% + 40px);margin-left:-20px}
   .pdp-info h1{font-size:clamp(30px,9vw,44px);line-height:1.05}
 }
+
+/* Hero model full-frame centre fix (Milan 17 Dec): the H1 word
+   "UNDERGROUND." in Syne 900 is ~14.25x its font-size wide, so at the old
+   clamp(46px,7.5vw,92px) its min-content forced the hero grid column to
+   657px on a 390px phone (model box pushed right/off-screen) and squeezed
+   the model column to ~0 on desktop. Columns can now shrink, the H1 is
+   sized to fit its column, and the model frame is centred with the full
+   head-to-shoes photo contained inside it. */
+.ug-hero-inner{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.ug-hero-copy{min-width:0}
+.ug-hero-copy h1{font-size:clamp(28px,3.4vw,48px)}
+.ug-model{min-width:0;width:100%;max-width:560px;margin-inline:auto}
+.ug-model img{object-fit:contain;object-position:center center}
+@media(max-width:900px){
+  .ug-hero-inner{grid-template-columns:minmax(0,1fr)}
+  .ug-hero-copy h1{font-size:clamp(23px,6.2vw,34px)}
+  .ug-model{width:100%;max-width:520px}
+}
